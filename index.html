@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ucapan Manja ke Kakak</title>
+  <style>
+    body {
+      background-color: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background-color: #fff0f5;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px pink;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    h1, p {
+      font-size: 20px;
+      color: #e91e63;
+      margin-bottom: 20px;
+    }
+
+    #foto {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px hotpink;
+      display: none;
+      margin: 0 auto;
+    }
+
+    button {
+      background-color: #ff4081;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px 5px 0;
+    }
+
+    button:hover {
+      background-color: #e91e63;
+    }
+
+    .dana-info {
+      margin-top: 20px;
+    }
+
+    .dana-info p {
+      font-size: 18px;
+      color: #c2185b;
+    }
+
+    .dana-info a button {
+      background-color: #03a9f4;
+    }
+
+    .dana-info a button:hover {
+      background-color: #0288d1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="pesan"></h1>
+    <p id="pesanPanjang" style="display: none;"></p>
+    <img src="kita.jpg" id="foto" alt="Foto Kita">
+    <br><br>
+    <button onclick="prevSlide()">Sebelumnya</button>
+    <button onclick="nextSlide()">Selanjutnya</button>
+
+    <div class="dana-info" id="danaInfo" style="display: none;">
+      <p><strong>No DANA:</strong> 085361024144 <br>(a.n. Kakak Tercinta 😘)</p>
+      <a href="https://link.dana.id/minta" target="_blank">
+        <button>Klik untuk Transfer via DANA</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let langkah = 0;
+
+    const pesanList = [
+      "Halo kakak ku yg cantikk 😘",
+      "Teruntuk kakak ku yg paling baik hati dan rajin menabung serta rajin ibadah. Transfer la pada adik mu yg cantik ini yg sedang tidak punya uang ini 😇",
+      "Dengan siapa lagi aku meminta jika tidak dengan mu 😌",
+      "gambar", // akan munculkan gambar
+      "Love you kakak kuu ❤️",
+      "mwwhwhwhehehhe 🤭",
+      "No DANA adikmu siap ditransfer 😁"
+    ];
+
+    function updateTampilan() {
+      const pesan = document.getElementById("pesan");
+      const panjang = document.getElementById("pesanPanjang");
+      const gambar = document.getElementById("foto");
+      const danaInfo = document.getElementById("danaInfo");
+
+      pesan.style.display = "none";
+      panjang.style.display = "none";
+      gambar.style.display = "none";
+      danaInfo.style.display = "none";
+
+      if (langkah < 3 || (langkah >= 4 && langkah <= 5)) {
+        pesan.innerText = pesanList[langkah];
+        pesan.style.display = "block";
+      } else if (langkah === 3) {
+        gambar.style.display = "block";
+      } else if (langkah === 6) {
+        pesan.innerText = pesanList[langkah];
+        pesan.style.display = "block";
+        danaInfo.style.display = "block";
+      }
+    }
+
+    function nextSlide() {
+      if (langkah < pesanList.length - 1) {
+        langkah++;
+        updateTampilan();
+      }
+    }
+
+    function prevSlide() {
+      if (langkah > 0) {
+        langkah--;
+        updateTampilan();
+      }
+    }
+
+    updateTampilan(); // tampilkan slide pertama
+  </script>
+</body>
+</html>
